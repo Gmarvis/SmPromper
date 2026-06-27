@@ -2,15 +2,15 @@
   "name": "SmPromper — Free Teleprompter",
   "short_name": "SmPromper",
   "description": "A free, open-source teleprompter for video creators. Works offline in any browser.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0d12",
   "theme_color": "#0b0d12",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "/icon.svg",
       "type": "image/svg+xml",
       "sizes": "any",
       "purpose": "any maskable"

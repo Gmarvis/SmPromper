@@ -83,6 +83,10 @@ All data stays on the user's device. No server, no tracking.
 
 ## 7. Tech
 
-- Vanilla HTML/CSS/JS. Zero dependencies, zero build.
-- Service worker + web manifest for offline/PWA install.
-- Deployed via GitHub Pages.
+- **React Router v7** in **framework mode** (SSR + Vite), React 19, TypeScript.
+- Routes: `/` (editor) and `/prompt/:id` (prompter), each using a `clientLoader`
+  + `HydrateFallback` since data lives in client-only `localStorage`.
+- Scroll engine: `app/lib/useTeleprompter.ts`; persistence: `app/lib/storage.ts`.
+- Service worker + web manifest (in `public/`) for offline/PWA install.
+- Deploy to any Node host (`npm run start` via `@react-router/serve`). Can switch
+  to `ssr: false` for a static/GitHub-Pages build if desired.

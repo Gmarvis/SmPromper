@@ -1,8 +1,8 @@
 # 🎬 SmPromper
 
 A **free, open-source teleprompter** for video creators. No subscriptions, no
-watermarks, no account. It runs entirely in your browser, works offline, and your
-scripts never leave your device.
+watermarks, no account. Built with **React Router v7** (framework mode, SSR +
+Vite). Your scripts never leave your device.
 
 > Built because the good teleprompter apps are paywalled — this one isn't.
 
@@ -14,25 +14,50 @@ scripts never leave your device.
   you read.
 - **Mirror & flip** — `⇄ Mirror` for beam-splitter teleprompter glass, `⇅ Flip`
   for ceiling/overhead rigs. Works for reading straight off the screen too.
-- **3-2-1 countdown** before scrolling starts (toggleable) + a fixed
-  **reading-guide line** so you always know where to look.
+- **3-2-1 countdown** before scrolling starts + a fixed **reading-guide line** so
+  you always know where to look.
 - **Saved scripts** — keep as many as you like, switch between them, all stored
   locally in your browser.
 - **Hands-free** — full keyboard control, and Bluetooth presentation remotes work
   out of the box.
 - **Installable & offline** — it's a PWA, so you can "Install app" and use it with
   no internet.
-- **100% local & private** — no server, no tracking, no analytics.
+- **100% local & private** — no server-side storage, no tracking, no analytics.
 
-## Use it
+## Tech stack
 
-1. Open the app (host it yourself — see below — or run locally).
-2. Type or paste your script and give it a title.
-3. Press **▶ Start Prompter**.
-4. After the countdown, the text scrolls. Tweak speed/font/width live, and use
-   **⇄ Mirror** if you're reading off teleprompter glass.
+- [React Router v7](https://reactrouter.com/) — **framework mode** with
+  server-side rendering and Vite.
+- React 19 + TypeScript.
+- `localStorage` for all data; a service worker + web manifest for PWA/offline.
 
-### Keyboard shortcuts
+## Develop
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 with HMR
+```
+
+Other scripts:
+
+```bash
+npm run typecheck  # react-router typegen + tsc
+npm run build      # production build -> build/
+npm run start      # serve the production build
+```
+
+## Routes
+
+| Route | File | Purpose |
+|---|---|---|
+| `/` | `app/routes/home.tsx` | Editor — write, save, and switch scripts |
+| `/prompt/:id` | `app/routes/prompter.tsx` | Fullscreen scrolling prompter for a script |
+
+Both routes use a `clientLoader` (data lives in `localStorage`, which is
+client-only) with a `HydrateFallback` shown during SSR/hydration. The scroll
+engine lives in `app/lib/useTeleprompter.ts`; persistence in `app/lib/storage.ts`.
+
+### Keyboard shortcuts (in the prompter)
 
 | Key | Action |
 |---|---|
@@ -50,43 +75,27 @@ scripts never leave your device.
 💡 A cheap Bluetooth presentation remote emits these standard keys, so you can
 drive the scroll hands-free while recording.
 
-## Run locally
+## Deploy
 
-No build step, no dependencies. Just serve the folder:
+This is an SSR app, so it needs a Node runtime. `npm run build` produces:
 
-```bash
-# Python
-python3 -m http.server 8000
-# then open http://localhost:8000
-
-# or Node
-npx serve .
+```
+build/client/   static assets (served by any CDN / static host)
+build/server/   the server bundle (run with: npm run start)
 ```
 
-A service worker is used for offline support, which needs `http://` (not
-`file://`), so use a local server rather than opening `index.html` directly.
+Deploy the whole thing to any Node host (Fly.io, Render, Railway, a VPS, etc.),
+or to a platform with a React Router v7 preset (Vercel, Netlify). The included
+`Dockerfile`-free `npm run start` uses `@react-router/serve`.
 
-## Deploy free on GitHub Pages
+> Prefer a purely static, free-on-GitHub-Pages deploy? React Router v7 also
+> supports SPA/prerender mode — set `ssr: false` in `react-router.config.ts` and
+> `npm run build` emits a static `build/client/` you can host anywhere. (The app
+> is fully client-driven, so it works the same either way.)
 
-1. Push this repo to GitHub.
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch.**
-3. Pick the branch and `/ (root)` folder, then **Save**.
-4. Your teleprompter is live at `https://<you>.github.io/<repo>/`.
+## Persistence
 
-Because it's a static site, any static host works too (Netlify, Vercel, Cloudflare
-Pages, etc.).
-
-## How it works
-
-| File | Role |
-|---|---|
-| `index.html` | Editor + prompter markup |
-| `styles.css` | Dark theme, layout, fullscreen prompter |
-| `app.js` | Scroll engine, controls, shortcuts, local storage |
-| `manifest.webmanifest` + `sw.js` | PWA install + offline cache |
-| `SPEC.md` | Design spec |
-
-Scripts and settings are saved in `localStorage`:
+Everything is saved in `localStorage`:
 
 ```
 smprompter:scripts   list of { id, title, body, updatedAt }
@@ -103,4 +112,4 @@ smprompter:lastId    last opened script
 
 ## License
 
-MIT — free to use, modify, and share.
+MIT — free to use, modify, and share. See [LICENSE](./LICENSE).

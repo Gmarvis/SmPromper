@@ -7,7 +7,6 @@
   --text-dim: #8b94a7;
   --accent: #4f8cff;
   --accent-hover: #6a9dff;
-  --danger: #ff5c6c;
   --radius: 10px;
   --ctrl-bg: rgba(20, 24, 33, 0.92);
 }
@@ -22,8 +21,21 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
+#root { height: 100%; }
 
-.hidden { display: none !important; }
+.boot-screen,
+.error-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 20px;
+}
+.error-screen h1 { color: var(--text); font-size: 28px; }
 
 /* ============ TOP BAR ============ */
 .topbar {
@@ -54,6 +66,8 @@ html, body {
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.05s;
   white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn:hover { background: #232a37; }
 .btn:active { transform: translateY(1px); }
@@ -136,25 +150,21 @@ html, body {
   will-change: transform;
 }
 .prompter-text {
-  width: 85%;
   margin: 0 auto;
   padding: 50vh 0;
-  font-size: 64px;
   line-height: 1.5;
   font-weight: 600;
   color: #fff;
   text-align: center;
   white-space: pre-wrap;
   word-wrap: break-word;
-  transform-origin: center center;
 }
 
-/* Mirror / flip applied to the scroll container so reading guide stays put */
 .prompter-scroll.mirror-h { transform: scaleX(-1); }
 .prompter-scroll.mirror-v { transform: scaleY(-1); }
 .prompter-scroll.mirror-h.mirror-v { transform: scale(-1, -1); }
 
-/* Reading guide line — fixed reference where you look */
+/* Reading guide — fixed reference line where you look */
 .reading-guide {
   position: absolute;
   top: 42%;
@@ -183,7 +193,7 @@ html, body {
   align-items: center;
   justify-content: center;
   z-index: 20;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
 }
 .countdown span {
   font-size: 180px;
@@ -289,23 +299,7 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* ============ HELP ============ */
-.help-fab {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 50;
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: var(--bg-elev);
-  color: var(--text-dim);
-  border: 1px solid var(--border);
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.help-fab:hover { color: var(--text); }
-
+/* ============ HELP MODAL ============ */
 .modal {
   position: fixed;
   inset: 0;
@@ -313,7 +307,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   padding: 20px;
 }
 .modal-card {
@@ -356,7 +350,6 @@ kbd {
   .ctrl-group { padding: 5px 8px; }
   input[type="range"] { width: 72px; }
   .ctrl-group label { display: none; }
-  .prompter-text { width: 92%; }
   .topbar { padding: 10px 14px; }
   .brand h1 { font-size: 17px; }
 }
